@@ -14,45 +14,13 @@
         .track-active { background: rgba(59, 130, 246, 0.3) !important; border-left: 4px solid #3b82f6; }
         .custom-scrollbar::-webkit-scrollbar { width: 6px; }
         .custom-scrollbar::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.2); border-radius: 10px; }
-        #passwordScreen { transition: opacity 0.5s ease; -webkit-backdrop-filter: blur(20px); }
+
         input { -webkit-appearance: none; border-radius: 1rem; }
     </style>
 </head>
 <body class="bg-gray-900 text-white min-h-screen flex items-center justify-center p-4 font-sans">
 
-<div id="passwordScreen" class="fixed inset-0 z-[100] flex items-center justify-center bg-black/95">
-    <div id="loginContainer" class="max-w-md w-full p-8 text-center space-y-6">
-        <div class="inline-block p-4 rounded-full bg-purple-500/10 mb-2">
-            <i data-lucide="lock" class="w-12 h-12 text-purple-400 mx-auto"></i>
-        </div>
-        <h2 class="text-2xl font-bold">Acceso Privado</h2>
-        <p class="text-gray-400 text-sm">Introduce la clave para acceder al contenido.</p>
-        <div class="space-y-4">
-            <input type="text" id="passInput" placeholder="Clave de acceso" 
-                   class="w-full bg-white/10 border border-white/20 py-4 px-6 rounded-2xl text-center text-xl outline-none focus:border-purple-500"
-                   autocapitalize="none" autocomplete="off" spellcheck="false">
-            <p id="passError" class="text-red-400 text-xs hidden font-medium"></p>
-            <button id="checkPassBtn" class="w-full bg-purple-600 py-4 rounded-2xl font-bold active:bg-purple-700 transition-all shadow-lg">
-                VALIDAR
-            </button>
-        </div>
-    </div>
-</div>
-
-<div id="splashScreen" class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-gradient-to-br from-purple-900 to-black p-8 text-center">
-    <i data-lucide="disc" class="w-20 h-20 md:w-24 md:h-24 mb-6 animate-spin-slow text-purple-400"></i>
-    <span class="text-purple-300 font-black text-lg md:text-2xl uppercase tracking-widest mb-2">1960 - 2025</span>
-    <h1 class="text-4xl md:text-6xl font-bold mb-2 text-white">El Rap de mi Vida</h1>
-    <p class="text-lg md:text-xl opacity-70 mb-10 text-white/80">Esta es la historia de un "Baby Boom"</p>
-    <button id="unlockAudioBtn" class="bg-white text-purple-900 px-10 py-4 rounded-full font-black text-xl shadow-2xl hover:scale-105 transition-transform flex items-center gap-3">
-        <i data-lucide="play"></i> ENTRA
-    </button>
-    <footer class="absolute bottom-8 w-full left-0">
-        <p class="text-sm md:text-base font-medium opacity-50 text-white tracking-wider text-center">Juan Alfonso Pozuelo</p>
-    </footer>
-</div>
-
-<div id="cdPlayer" class="hidden jewel-case w-full max-w-4xl rounded-3xl p-6 md:p-8 border border-white/10 shadow-2xl">
+<div id="cdPlayer" class="jewel-case w-full max-w-4xl rounded-3xl p-6 md:p-8 border border-white/10 shadow-2xl">
     <div class="grid md:grid-cols-2 gap-8">
         
         <div class="flex flex-col justify-center space-y-6">
@@ -95,33 +63,6 @@
 </div>
 
 <script>
-    // --- SEGURIDAD INTEGRADA (SIN ARCHIVO EXTERNO) ---
-    const CLAVE_PRIVADA = "1313";
-    const CLAVE_PUBLICA = "1960";
-    let intentos = 3;
-
-    function validarAcceso() {
-        const ingresada = document.getElementById('passInput').value.trim();
-        const passError = document.getElementById('passError');
-
-        if (ingresada === CLAVE_PRIVADA || ingresada === CLAVE_PUBLICA) {
-            document.getElementById('passwordScreen').style.opacity = '0';
-            setTimeout(() => { document.getElementById('passwordScreen').style.display = 'none'; }, 500);
-        } else {
-            intentos--;
-            if (intentos <= 0) {
-                document.getElementById('loginContainer').innerHTML = "<h2 class='text-red-500 font-bold'>BLOQUEADO</h2>";
-            } else {
-                passError.innerText = `Incorrecta. Quedan ${intentos} intentos.`;
-                passError.classList.remove('hidden');
-                document.getElementById('passInput').value = "";
-            }
-        }
-    }
-
-    document.getElementById('checkPassBtn').onclick = validarAcceso;
-    document.getElementById('passInput').onkeypress = (e) => { if(e.key === 'Enter') validarAcceso(); };
-
     // --- REGISTRO Y REPRODUCTOR ---
     const albumData = [
         { title: "Prólogo", audio: "00 Prólogo.mp3", story: "" },
@@ -153,14 +94,7 @@
         fetch(`${scriptURL}?${new URLSearchParams(data).toString()}`, { mode: 'no-cors' });
     }
 
-    document.getElementById('unlockAudioBtn').onclick = () => {
-        registrarAcceso();
-        document.getElementById('splashScreen').style.display = 'none';
-        document.getElementById('cdPlayer').classList.remove('hidden');
-        renderTracklist();
-        loadTrack(0);
-        lucide.createIcons();
-    };
+
 
     function renderTracklist() {
         const list = document.getElementById('trackList');
@@ -206,7 +140,12 @@
     };
 
     audio.onended = () => document.getElementById('nextBtn').click();
-    window.onload = () => lucide.createIcons();
+    window.onload = () => {
+        registrarAcceso();
+        renderTracklist();
+        loadTrack(0);
+        lucide.createIcons();
+    };
 </script>
 </body>
 </html>
