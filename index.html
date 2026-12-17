@@ -2,72 +2,16 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="apple-touch-icon" href="./Icono%20musical%20El%20rap%20de%20mi%20vida.png">
     <meta name="apple-mobile-web-app-title" content="El Rap de mi Vida">
     <link rel="icon" type="image/png" href="./Icono%20musical%20El%20rap%20de%20mi%20vida.png">
-    <title>El Rap de mi Vida - CD Interactivo</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://unpkg.com/lucide@latest"></script>
-    <style>
-        @keyframes spin-slow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
-        .animate-spin-slow { animation: spin-slow 3s linear infinite; }
-        .lcd-display { background: linear-gradient(180deg, #2a4a2a 0%, #1a3a1a 100%); box-shadow: inset 0 2px 4px rgba(0,0,0,0.5); }
-        .jewel-case { background: linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.05) 100%); backdrop-filter: blur(10px); }
-        .track-active { background: rgba(59, 130, 246, 0.3) !important; border-left: 4px solid #3b82f6; }
-        .custom-scrollbar::-webkit-scrollbar { width: 6px; }
-        .custom-scrollbar::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.2); border-radius: 10px; }
-
-        input { -webkit-appearance: none; border-radius: 1rem; }
-    </style>
-</head>
-<body class="bg-gray-900 text-white min-h-screen flex items-center justify-center p-4 font-sans">
-
-<div id="cdPlayer" class="jewel-case w-full max-w-4xl rounded-3xl p-6 md:p-8 border border-white/10 shadow-2xl">
-    <div class="grid md:grid-cols-2 gap-8">
-        
-        <div class="flex flex-col justify-center space-y-6">
-            <div class="relative w-48 h-48 mx-auto rounded-xl overflow-hidden shadow-2xl bg-black">
-                <img id="albumArt" src="./Icono%20musical%20El%20rap%20de%20mi%20vida.png" class="absolute inset-0 w-full h-full object-cover z-20" alt="Portada">
-            </div>
-
-            <div class="lcd-display p-4 rounded-lg font-mono text-green-400 border border-black/50">
-                <div class="flex justify-between text-xs mb-1">
-                    <span id="lcdTrack">TRACK 01</span>
-                    <span id="lcdTime">00:00</span>
-                </div>
-                <div id="lcdTitle" class="text-lg font-bold truncate">Selecciona Play</div>
-                <div class="w-full bg-black/40 h-1.5 mt-3 rounded-full overflow-hidden">
-                    <div id="progressBar" class="bg-green-400 h-full w-0 transition-all duration-300"></div>
-                </div>
-            </div>
-
-            <div class="flex justify-center items-center gap-6">
-                <button id="prevBtn" class="p-3 hover:bg-white/10 rounded-full transition-colors"><i data-lucide="skip-back"></i></button>
-                <button id="playPauseBtn" class="bg-blue-600 p-6 rounded-full hover:bg-blue-500 shadow-lg transition-all"><i id="playIcon" data-lucide="play" class="fill-current"></i></button>
-                <button id="nextBtn" class="p-3 hover:bg-white/10 rounded-full transition-colors"><i data-lucide="skip-forward"></i></button>
-            </div>
-        </div>
-
-        <div class="flex flex-col space-y-4">
-            <div class="bg-black/30 rounded-2xl p-4">
-                <h2 class="text-sm font-bold uppercase tracking-widest opacity-50 mb-3">Tracklist</h2>
-                <div id="trackList" class="space-y-1"></div>
-            </div>
-
-            <div class="bg-white/5 p-5 rounded-2xl border border-white/5 flex flex-col">
-                <h3 class="text-blue-400 text-xs font-bold uppercase mb-2">Notas del autor</h3>
-                <div class="max-h-40 overflow-y-auto pr-2 custom-scrollbar">
-                    <p id="linerNotes" class="text-sm leading-relaxed opacity-80 italic">Haz clic en una canción para leer su historia.</p>
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
-
-<script>
-    // --- REGISTRO Y REPRODUCTOR ---
-    const albumData = [
+    <title>El Rap de mi Vida</title>
+<meta name="theme-color" content="#180e20">
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#40204e,#180e20 55%,#100c15);color:#f7edf7;font:16px system-ui,sans-serif;min-height:100vh}main{max-width:980px;margin:auto;padding:32px 20px max(32px,env(safe-area-inset-bottom))}header{text-align:center;margin-bottom:28px}h1{font-size:clamp(28px,5vw,44px);margin:8px 0;color:#f4d18b}h2{font-size:15px;letter-spacing:1.5px;color:#dfb66e}p{line-height:1.6}.muted{color:#c6a9d5;font-size:13px;letter-spacing:1px}.layout{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}.panel{background:#ffffff08;border:1px solid #ffffff15;border-radius:24px;padding:24px;box-shadow:0 12px 40px #0003}.cover{display:block;width:min(100%,320px);aspect-ratio:1;margin:auto;border-radius:18px;box-shadow:0 12px 32px #0008;object-fit:contain}.now{text-align:center;margin:24px 0 12px}.now h2{font-size:24px;letter-spacing:0;margin:6px 0;color:#fff}.times{display:flex;justify-content:space-between;font-size:13px;color:#c6a9d5;font-variant-numeric:tabular-nums}input{width:100%;accent-color:#dfb66e;cursor:pointer;height:24px}.controls{display:flex;align-items:center;justify-content:center;gap:24px;margin:20px 0 0}button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}button:focus-visible,input:focus-visible{outline:2px solid #f4d18b;outline-offset:3px}.controls button{width:48px;height:48px;font-size:24px;color:#dfb66e}.controls #play{width:72px;height:72px;background:#dfb66e;color:#211328;border-radius:50%;box-shadow:0 6px 24px #dfb66e33;font-size:28px}.track{display:flex;width:100%;align-items:center;gap:12px;padding:13px 10px;text-align:left;border-radius:12px;margin:3px 0;min-height:48px}.track:hover,.track.active{background:#ffffff0d}.track.active{background:#49304d;box-shadow:inset 3px 0 #dfb66e}.num{color:#cba86e;font-size:13px;min-width:24px}.track span:nth-child(2){flex:1}.symbol{color:#dfb66e}.notes{margin-top:20px;background:#2c1c33;border-radius:16px;padding:16px}.notes p{margin-bottom:0;color:#e8d9eb}.notes h2{margin-top:0}#status{min-height:1.4em;color:#e8c1a0;font-size:13px;text-align:center}@media(max-width:700px){main{padding:24px 14px max(24px,env(safe-area-inset-bottom))}.layout{grid-template-columns:1fr;gap:16px}.panel{padding:18px}.cover{width:min(100%,280px)}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style></head><body><main><header><div class="muted">J. ALFONSO POZUELO</div><h1>El Rap de mi Vida</h1><div class="muted">1960 — 2025 · Una vida hecha música</div></header><div class="layout"><section class="panel" aria-label="Reproductor"><img class="cover" src="./Icono%20musical%20El%20rap%20de%20mi%20vida.png" alt="Portada de El Rap de mi Vida"><div class="now"><div class="muted" id="chapter"></div><h2 id="title"></h2></div><input id="seek" type="range" min="0" max="100" step="0.1" value="0" aria-label="Posición de reproducción" disabled><div class="times"><span id="elapsed">0:00</span><span id="duration">0:00</span></div><div class="controls"><button id="prev" aria-label="Anterior">⏮</button><button id="play" aria-label="Reproducir">▶</button><button id="next" aria-label="Siguiente">⏭</button></div><p id="status" role="status"></p><div class="notes"><h2>NOTAS DEL AUTOR</h2><p id="notes"></p></div></section><section class="panel"><h2>LOS CAPÍTULOS DE MI VIDA</h2><div id="tracks"></div></section></div></main><script>
+const albumData = [
         { title: "Prólogo", audio: "00 Prólogo.mp3", story: "" },
         { title: "Aprendiz del 60", audio: "01 Aprendiz del 60.mp3", story: "Nací en el seno de familia obrera. Crecí en la sencillez de un piso pequeño, jugando en las calles de mi barrio. Siempre me han acompañado mis orígenes y sé que me hicieron mejor persona." },
         { title: "Fuera del Banquillo", audio: "02 Fuera del Banquillo.mp3", story: "No me gustaba estudiar. Estaba deseando empezar a trabajar. Cuando ahora veo a niños de 14 años, me cuesta verme a mi con esa edad y trabajando. Era un niño..." },
@@ -80,11 +24,7 @@
         { title: "El Triunfo del Mono", audio: "09 El Triunfo del Mono.mp3", story: "Uffffffffffffff. !Qué dolor¡. !Qué ruina¡. Volver a la casilla de salida... Tanto Ana como yo luchamos y salimos triunfantes de nuestra mala situación." },
         { title: "Mi Pequeña Gloria", audio: "10 Mi Pequeña Gloria.mp3", story: "Feliz, satisfecho e ilusionado. Esta es mi historia, la mía. Gracias Ana por estar siempre ahí. Sin ti, sin tu apoyo, no hubiera sido posible. Te quiero." }
     ];
-
-    let currentTrack = 0;
-    const audio = new Audio();
-
-    async function registrarAcceso() {
+async function registrarAcceso() {
         const scriptURL = 'https://script.google.com/macros/s/AKfycby3LA2_-HN6peTWTSxUvjecxdR4LT6_mBPSqMfiY8jsx49t3dIAex10FBBFaYaZGUFuJA/exec'; 
         let pais = "Desconocido", ciudad = "Desconocida";
         try {
@@ -96,59 +36,13 @@
         const data = { idioma: navigator.language, plataforma: navigator.platform, referencia: document.referrer || 'Directo', pais: pais, ciudad: ciudad, resolucion: `${window.screen.width}x${window.screen.height}` };
         fetch(`${scriptURL}?${new URLSearchParams(data).toString()}`, { mode: 'no-cors' });
     }
-
-
-
-    function renderTracklist() {
-        const list = document.getElementById('trackList');
-        albumData.forEach((t, i) => {
-            const item = document.createElement('div');
-            item.className = `p-3 rounded-xl cursor-pointer hover:bg-white/5 transition-all flex items-center gap-3`;
-            item.onclick = () => { loadTrack(i); audio.play(); updateIcons('pause'); };
-            item.innerHTML = `<span class="opacity-30 text-xs">${i+1}</span> <span class="text-sm font-medium">${t.title}</span>`;
-            item.id = `track-${i}`;
-            list.appendChild(item);
-        });
-    }
-
-    function loadTrack(index) {
-        document.querySelectorAll('[id^="track-"]').forEach(el => el.classList.remove('track-active'));
-        currentTrack = index;
-        audio.src = albumData[index].audio;
-        document.getElementById('lcdTitle').innerText = albumData[index].title;
-        document.getElementById('lcdTrack').innerText = `TRACK ${String(index + 1).padStart(2, '0')}`;
-        document.getElementById('linerNotes').innerText = albumData[index].story;
-        document.getElementById(`track-${index}`).classList.add('track-active');
-    }
-
-    document.getElementById('playPauseBtn').onclick = () => {
-        if (audio.paused) { audio.play(); updateIcons('pause'); } 
-        else { audio.pause(); updateIcons('play'); }
-    };
-
-    function updateIcons(name) {
-        document.getElementById('playIcon').setAttribute('data-lucide', name);
-        lucide.createIcons();
-    }
-
-    document.getElementById('nextBtn').onclick = () => { loadTrack((currentTrack+1)%albumData.length); audio.play(); updateIcons('pause'); };
-    document.getElementById('prevBtn').onclick = () => { loadTrack((currentTrack-1+albumData.length)%albumData.length); audio.play(); updateIcons('pause'); };
-
-    audio.ontimeupdate = () => {
-        const pct = (audio.currentTime / audio.duration) * 100;
-        document.getElementById('progressBar').style.width = pct + '%';
-        const m = Math.floor(audio.currentTime / 60);
-        const s = Math.floor(audio.currentTime % 60);
-        document.getElementById('lcdTime').innerText = `${m}:${String(s).padStart(2, '0')}`;
-    };
-
-    audio.onended = () => document.getElementById('nextBtn').click();
-    window.onload = () => {
-        registrarAcceso();
-        renderTracklist();
-        loadTrack(0);
-        lucide.createIcons();
-    };
-</script>
-</body>
-</html>
+const audio=new Audio();audio.preload='metadata';let current=0;const $=id=>document.getElementById(id);const fmt=t=>Number.isFinite(t)?Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0'):'0:00';
+function sync(){const playing=!audio.paused;$('play').textContent=playing?'Ⅱ':'▶';$('play').setAttribute('aria-label',playing?'Pausar':'Reproducir');document.querySelectorAll('.track').forEach((b,i)=>{b.classList.toggle('active',i===current);b.setAttribute('aria-current',i===current?'true':'false');b.lastChild.textContent=i===current&&playing?'♫':'▶'});if('mediaSession' in navigator)navigator.mediaSession.playbackState=playing?'playing':'paused'}
+function load(i){current=i;const t=albumData[i];audio.src=t.audio;$('title').textContent=t.title;$('chapter').textContent='Capítulo '+String(i).padStart(2,'0');$('notes').textContent=t.story||'Prólogo del álbum.';$('seek').value=0;$('seek').disabled=true;$('elapsed').textContent='0:00';$('duration').textContent='0:00';$('status').textContent='';if('mediaSession' in navigator&&'MediaMetadata' in window){navigator.mediaSession.metadata=new MediaMetadata({title:t.title,artist:'J. Alfonso Pozuelo',album:'El Rap de mi Vida',artwork:[{src:new URL('./Icono%20musical%20El%20rap%20de%20mi%20vida.png',location.href).href,type:'image/png'}]})}sync()}
+async function play(){try{await audio.play();$('status').textContent=''}catch(e){$('status').textContent='No se ha podido reproducir. Pulsa Play para intentarlo de nuevo.'}sync()}
+function move(d){load((current+d+albumData.length)%albumData.length);play()}
+albumData.forEach((t,i)=>{const b=document.createElement('button');b.className='track';const n=document.createElement('span');n.className='num';n.textContent=String(i).padStart(2,'0');const name=document.createElement('span');name.textContent=t.title;const sym=document.createElement('span');sym.className='symbol';sym.textContent='▶';b.append(n,name,sym);b.onclick=()=>{load(i);play()};$('tracks').append(b)});
+$('play').onclick=()=>audio.paused?play():audio.pause();$('prev').onclick=()=>move(-1);$('next').onclick=()=>move(1);audio.onplay=sync;audio.onpause=sync;audio.onended=()=>move(1);audio.onerror=()=>{$('status').textContent='No se ha podido cargar la canción.'};audio.ontimeupdate=()=>{$('elapsed').textContent=fmt(audio.currentTime);if(Number.isFinite(audio.duration)&&audio.duration>0)$('seek').value=audio.currentTime/audio.duration*100};audio.onloadedmetadata=()=>{$('duration').textContent=fmt(audio.duration);$('seek').disabled=!Number.isFinite(audio.duration)};$('seek').oninput=()=>{if(Number.isFinite(audio.duration))audio.currentTime=Number($('seek').value)/100*audio.duration};
+if('mediaSession' in navigator){for(const [action,handler] of Object.entries({play,pause:()=>audio.pause(),previoustrack:()=>move(-1),nexttrack:()=>move(1),seekto:e=>{if(Number.isFinite(e.seekTime))audio.currentTime=e.seekTime}})){try{navigator.mediaSession.setActionHandler(action,handler)}catch(e){}}}
+load(0);registrarAcceso().catch(()=>{});
+</script></body></html>
