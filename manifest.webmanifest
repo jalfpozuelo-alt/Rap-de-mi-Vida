@@ -1,0 +1,18 @@
+{
+  "id": "/Rap-de-mi-Vida/",
+  "name": "El Rap de mi Vida",
+  "short_name": "Rap de mi Vida",
+  "start_url": "/Rap-de-mi-Vida/",
+  "scope": "/Rap-de-mi-Vida/",
+  "display": "standalone",
+  "background_color": "#180e20",
+  "theme_color": "#180e20",
+  "lang": "es",
+  "icons": [
+    {
+      "src": "./Icono%20musical%20El%20rap%20de%20mi%20vida.png",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
